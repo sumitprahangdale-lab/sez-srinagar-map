@@ -27,7 +27,14 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `index.html` | Page and styles |
 | `app.js` | The tool |
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
+| `parcels.html` | The **Parcel plan** section: parcels, land use balance, cut and combine, and map export by zone, land use, green area and parcel. It works on its own too |
 | `project.json` | Optional. Your saved land use, edits and styles |
+
+## Parcel plan
+
+Open the tab **Parcels**. Tap a parcel to see its land use percentages or change its function. Under **Print and export maps**, tick zones, land uses, green areas or parcels and save them as one PDF, as images or as SVG. Changes are kept in the visitor's own browser.
+
+The cable car line and power line strips are traced from the draft SMEC map SMEC/UIIDB/SRN/MAP/019, October 2026.
 
 ## Before you publish
 
