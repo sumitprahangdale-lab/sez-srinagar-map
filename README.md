@@ -39,7 +39,7 @@ Open the tab **Zone plan**. Choose Land use, Zone and Subdivision at the top, or
 - The outlines on the map add up to 76.82 ha, the khasra records to 76.29 ha. The figures for 76.29 ha use the map outlines.
 - **Land use** highlights one use in all zones. Narrow it by zone and subdivision.
 - **Print / Export** makes one sheet of the current selection: A4 or A3, PDF (vector) or PNG, with or without the table. The layers that are switched on are printed.
-- Built-up area, population, parking and infrastructure follow the Excel "SEZ Srinagar masterplan simple": developable land below 40° × FAR, SP 7:2026 occupant loads, Uttarakhand parking norm on 4 levels. The rules are in `RULE` in `subdivisions.js`, the reduction in `red` and `target` in `subdivisions.json`.
+- Built-up area, population, parking and infrastructure follow the Excel "SEZ Srinagar final calculation with Phase 2": developable land below 40° × FAR, SP 7:2026 occupant loads, average of the smallest and largest FAR for infrastructure, Uttarakhand parking norm on 4 levels. The rules are in `RULE` in `subdivisions.js`, the reduction in `red` and `target` in `subdivisions.json`.
 - Phase 2 has no fill, only hatching in the colour of its zone.
 - **Slope 40° and above** is for display. Slope shares come from the 4 m slope grid. Buildable is land below 30° without roads, streams and buffers.
 
