@@ -89,11 +89,11 @@ function legend(){const b=(i,t)=>`<p><svg viewBox="0 0 26 14">${i}</svg>${t}</p>
 
 // ---------- details
 const add=a=>{const t={a:0,rd:0,st:0,s:[0,0,0,0],net:[0,0,0,0],o:[0,0,0,0]};for(const x of a){t.a+=x.a;t.rd+=x.rd;t.st+=x.st;for(let i=0;i<4;i++){t.s[i]+=x.s[i];t.net[i]+=x.net[i];t.o[i]+=x.o[i]}}t.gr=sum(a.map(green));t.nd=sum(a.map(nd));t.bl=t.net[0]-t.nd;return t};
-const eco=x=>x.u=='Eco zone, green',nd=x=>x.nd??(x.u=='Non-developable'?x.net[0]:0),bld=x=>x.net[0]-nd(x),green=x=>eco(x)?sum(x.net):x.net[2]+x.net[3];
+const eco=x=>x.u=='Eco zone, green',nd=x=>x.nd??(x.u=='Non-developable'?x.net[0]:0),bld=x=>x.net[0]-nd(x),green=x=>eco(x)?x.a-x.rd-x.st:x.net[2]+x.net[3];
 const row=(t,v,T,c='')=>`<tr class="${c}"><th scope="row">${t}</th><td class="n">${ha(v)}</td><td class="n">${pc(v,T)}</td></tr>`,tab=(h,r)=>`<h2>${h}</h2><table><thead><tr><th></th><th class="n">ha</th><th class="n">%</th></tr></thead><tbody>${r}</tbody></table>`,dl=r=>`<table class="dl"><tbody>${r.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`,sw=c=>`<i class="sw" style="background:${c}"></i>`;
 const strip=(v,c)=>`<div class="st" aria-hidden="true">${v.map((x,i)=>`<i style="width:${x/(sum(v)||1)*100}%;background:${c[i]}"></i>`).join('')}</div>`;
 const land=(x,T)=>tab('Buildable and non-buildable land',row('Buildable, below 30°',bld(x),T,'t')+row('Non-buildable',T-bld(x),T,'t')+(nd(x)>.005?row('Non-developable, below 30°',nd(x),T,'in'):'')+row('30–35°, limited construction',x.net[1],T,'in')+row('35–45°, green',x.net[2],T,'in')+row('45° and above, protected green',x.net[3],T,'in')+row('Roads',x.rd,T,'in')+row('Streams and buffers',x.st,T,'in'))+`<p class="mut" style="margin-top:6px">Roads and streams are taken out before the slope is counted.</p>`;
-const slopes=(x,T)=>tab('Slope classes, whole area',SN.map((n,i)=>row(sw(SC[i])+n,x.s[i],T)).join('')).replace('</h2>','</h2>'+strip(x.s,SC));
+const slopes=(x,T)=>tab('Slope classes, whole area',SN.map((n,i)=>row(sw(SC[i])+n,x.s[i],T)).join('')+(T-sum(x.s)>.02?row('No slope data',T-sum(x.s),T):'')).replace('</h2>','</h2>'+strip(x.s,SC));
 const owners=(o,T)=>tab('Ownership',D.own.map((n,i)=>o[i]>=.005?row(n,o[i],T):'').join(''));
 const uses=(a,T)=>{const m={};a.forEach(s=>m[s.u]=(m[s.u]||0)+s.a);return tab('Land use',Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([u,v])=>row(sw(COL[u])+esc(u),v,T)).join(''))};
 const other=(x,T)=>tab('Roads, water and green',row('Roads',x.rd,T)+row('Streams and buffers',x.st,T)+row('Green area',x.gr,T))+'<p class="mut" style="margin-top:6px">Green area is land of 35° and above plus all land in the eco zones, without roads and streams.</p>';

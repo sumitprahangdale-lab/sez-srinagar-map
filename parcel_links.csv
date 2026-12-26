@@ -3,7 +3,7 @@ A01,Zone 2 Ayush Healthcare,Hospital and clinic,0.49,Crosses a boundary,Hospital
 A02,Zone 2 Ayush Healthcare,Group housing,0.31,Inside,Speculative commercial and healthcare zone,Phase 2,98.9,
 A03,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.28,Crosses a boundary,Commercial and craft bazaar,Phase 1,94.7,Hospital and clinic 1 (Phase 1) 3.0%
 A04,Zone 2 Ayush Healthcare,Group housing,0.43,Inside,Speculative commercial and healthcare zone,Phase 2,97.9,
-A05,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.38,Inside,Commercial and craft bazaar,Phase 1,97.9,
+A05,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.38,Crosses a boundary,Parking,Phase 1,95.2,Commercial and craft bazaar (Phase 1) 2.7%
 A06,Zone 2 Ayush Healthcare,Group housing,0.32,Inside,Speculative commercial and healthcare zone,Phase 2,97.9,
 A07,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.41,Inside,Speculative commercial and healthcare zone,Phase 2,98.9,
 A08,Zone 2 Ayush Healthcare,Group housing,0.42,Inside,Speculative commercial and healthcare zone,Phase 2,100.0,
@@ -18,7 +18,7 @@ A17,Zone 2 Ayush Healthcare,Group housing,0.33,Inside,Speculative commercial and
 A18,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.42,Inside,Speculative commercial and healthcare zone,Phase 2,99.0,
 A19,Zone 2 Ayush Healthcare,Group housing,0.49,Inside,Speculative commercial and healthcare zone,Phase 2,99.9,
 A20,Zone 2 Ayush Healthcare,Group housing,0.43,Inside,Speculative commercial and healthcare zone,Phase 2,99.7,
-A21,Zone 2 Ayush Healthcare,Hospital and clinic,0.84,Crosses a boundary,Hospital and clinic 2,Phase 1,58.3,Speculative commercial and healthcare zone (Phase 2) 41.4%
+A21,Zone 2 Ayush Healthcare,Hospital and clinic,0.84,Crosses a boundary,Hospital and clinic 2,Phase 1,49.5,Speculative commercial and healthcare zone (Phase 2) 41.4%; Utility plot 6 (Phase 1) 8.9%
 A22,Zone 2 Ayush Healthcare,Group housing,0.43,Crosses a boundary,Speculative commercial and healthcare zone,Phase 2,54.4,Hospital and clinic 2 (Phase 1) 42.8%
 A23,Zone 2 Ayush Healthcare,Commercial and craft bazaar,0.52,Inside,Commercial and craft bazaar,Phase 1,98.2,
 K01,Zone 1 Knowledge,Student hostel and staff housing,0.20,Inside,Institutional use 1,Phase 1,97.3,
@@ -87,23 +87,23 @@ S56,Zone 4 Spiritual Community,Parking and bus stop,0.53,Inside,Spiritual zone 1
 W02,Zone 3 Wellness,Group housing,0.39,Inside,Phase 2 land,Phase 2,95.0,
 W03,Zone 3 Wellness,"Resorts, hotels and stays",0.52,Inside,WRZ-3,Phase 1,99.2,
 W04,Zone 3 Wellness,Group housing,0.54,Crosses a boundary,WRZ-1,Phase 2,54.1,WRZ-1 (Phase 1) 45.6%
-W05,Zone 3 Wellness,"Resorts, hotels and stays",0.49,Crosses a boundary,WRZ-3,Phase 1,75.8,Fire station (Phase 1) 24.2%
+W05,Zone 3 Wellness,"Resorts, hotels and stays",0.49,Inside,WRZ-3,Phase 1,100.0,
 W06,Zone 3 Wellness,Group housing,0.49,Crosses a boundary,WRZ-1,Phase 1,50.6,WRZ-1 (Phase 2) 49.4%
 W07,Zone 3 Wellness,"Resorts, hotels and stays",0.38,Crosses a boundary,WRZ-3,Phase 1,94.7,Water treatment plant (Phase 1) 5.3%
-W08,Zone 3 Wellness,"Resorts, hotels and stays",0.49,Crosses a boundary,Fire station,Phase 1,97.4,WRZ-3 (Phase 1) 2.4%
+W08,Zone 3 Wellness,"Resorts, hotels and stays",0.49,Crosses a boundary,Fire station,Phase 1,84.0,WRZ-3 (Phase 1) 15.7%
 W09,Zone 3 Wellness,"Resorts, hotels and stays",0.51,Inside,WRZ-1,Phase 1,97.9,
 W10,Zone 3 Wellness,"Resorts, hotels and stays",0.62,Inside,Eco zone 1,Phase 1,96.7,
 W11,Zone 3 Wellness,"Resorts, hotels and stays",0.39,Inside,Eco zone 1,Phase 1,100.0,
 W12,Zone 3 Wellness,"Resorts, hotels and stays",0.48,Crosses a boundary,Sewage treatment plant 2,Phase 1,96.7,Eco zone 1 (Phase 1) 3.3%
 W13,Zone 3 Wellness,Group housing,0.44,Crosses a boundary,WRZ-2,Phase 1,73.5,WRZ-2 (Phase 2) 26.5%
 W14,Zone 3 Wellness,"Resorts, hotels and stays",0.26,Inside,Eco zone 1,Phase 1,100.0,
-W15,Zone 3 Wellness,"Resorts, hotels and stays",0.56,Inside,WRZ-4,Phase 1,97.8,
-W16,Zone 3 Wellness,"Resorts, hotels and stays",0.46,Inside,WRZ-4,Phase 1,98.4,
-W17,Zone 3 Wellness,"Resorts, hotels and stays",0.47,Crosses a boundary,WRZ-4,Phase 1,91.6,WRZ-1 (Phase 1) 7.1%
+W15,Zone 3 Wellness,"Resorts, hotels and stays",0.56,Inside,WRZ-3,Phase 1,97.8,
+W16,Zone 3 Wellness,"Resorts, hotels and stays",0.46,Inside,WRZ-3,Phase 1,98.4,
+W17,Zone 3 Wellness,"Resorts, hotels and stays",0.47,Crosses a boundary,WRZ-3,Phase 1,91.6,WRZ-1 (Phase 1) 7.1%
 W18,Zone 3 Wellness,"Resorts, hotels and stays",0.26,Crosses a boundary,Utility plot 4,Phase 1,93.8,WRZ-1 (Phase 1) 6.2%
 W19,Zone 3 Wellness,"Resorts, hotels and stays",0.60,Crosses a boundary,WRZ-2,Phase 1,88.7,WRZ-2 (Phase 2) 9.0%
 W20,Zone 3 Wellness,"Park, Tapovan and herb garden",0.43,Inside,Eco zone 1,Phase 1,98.9,
-W21,Zone 3 Wellness,"Resorts, hotels and stays",0.48,Crosses a boundary,WRZ-4,Phase 1,80.0,WRZ-1 (Phase 1) 20.0%
+W21,Zone 3 Wellness,"Resorts, hotels and stays",0.48,Crosses a boundary,WRZ-3,Phase 1,80.0,WRZ-1 (Phase 1) 20.0%
 W22,Zone 3 Wellness,"Park, Tapovan and herb garden",0.15,Inside,WRZ-1,Phase 1,98.8,
 W23,Zone 3 Wellness,"Resorts, hotels and stays",0.48,Crosses a boundary,WRZ-1,Phase 1,97.6,Eco zone 1 (Phase 1) 2.2%
 W24,Zone 3 Wellness,"Resorts, hotels and stays",0.55,Crosses a boundary,WRZ-2,Phase 1,76.1,Retention pond (Phase 1) 23.1%
