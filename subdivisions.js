@@ -27,7 +27,7 @@ const X=v=>v,Y=v=>-v,ring=r=>{let s='';for(let i=0;i<r.length;i+=2)s+=(i?'L':'M'
 const bb=g=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of g)for(const r of p)for(let i=0;i<r.length;i+=2){a=Math.min(a,r[i]);c=Math.max(c,r[i]);b=Math.min(b,-r[i+1]);d=Math.max(d,-r[i+1])}return[a,b,c,d]};
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);p?.append(e);return e},svg=$('svg'),NE={'vector-effect':'non-scaling-stroke'};
 const defs=el('defs',{},svg),hats={},hatch=(c,w,n)=>{const i='h'+c.slice(1)+w;if(!hats[i]){const h=hats[i]=el('pattern',{id:i,patternUnits:'userSpaceOnUse',width:n,height:n},defs);el('path',{d:`M${n/2} 0V${n}`,stroke:c,'stroke-width':w},h)}return`url(#${i})`};
-const G={};for(const i of['out','fill','hp','st','sl','ct','rd','par','sub','zn','cab','mask','hi','cl','lb'])G[i]=el('g',{},svg);
+const G={};for(const i of['out','fill','hp','st','sl','ct','rd','par','sub','zn','cab','mask','sx','hi','cl','lb'])G[i]=el('g',{},svg);
 el('path',{d:path(D.roads_out),fill:'#c9ccce'},G.out);
 // s.f is the subdivision without roads and streams. The clear shape on top keeps the whole subdivision clickable
 for(const s of SU){el('path',{d:path(s.f),fill:hs(s)?hatch(dk(colS(s)),4,8):colS(s),'fill-rule':'evenodd'},G.fill);el('path',{d:path(s.g),fill:'#fff','fill-opacity':0,'fill-rule':'evenodd','data-s':s.id,class:'sh'},G.fill)}
@@ -42,7 +42,9 @@ for(const p of PA)el('path',{d:path(p.g),fill:'#fff','fill-opacity':0,stroke:'#2
 for(const[w,c]of[[1.1,'#fff']])for(const s of SU)el('path',{d:path(s.f),fill:'none',stroke:c,'data-w':s.plot?w*.7:w,'stroke-linejoin':'round',...NE},G.sub);G.sub.setAttribute('pointer-events','none');
 const wS=()=>{const f=Math.min(1,Math.max(.4,14/k));for(const e of G.sub.children)e.setAttribute('stroke-width',e.dataset.w*f)};
 for(const z of Z)el('path',{d:path(z.g),fill:'none',stroke:'#c22222','stroke-width':2.2,'stroke-linejoin':'round',...NE},G.zn);G.zn.setAttribute('pointer-events','none');
-const mask=el('path',{fill:'#fff','fill-opacity':.74,'fill-rule':'evenodd','pointer-events':'none'},G.mask),hi=[['#fff',8],['#0b6bff',4]].map(([c,w])=>el('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','pointer-events':'none',...NE},G.hi));
+const mask=el('path',{fill:'#fff','fill-opacity':.74,'fill-rule':'evenodd','pointer-events':'none'},G.mask),nz=el('path',{fill:'#fff',stroke:'#fff','stroke-width':640,'stroke-linejoin':'round'},el('mask',{id:'nz',maskUnits:'userSpaceOnUse',x:-9e4,y:-9e4,width:18e4,height:18e4},defs)),hi=[['#fff',8],['#0b6bff',4]].map(([c,w])=>el('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','pointer-events':'none',...NE},G.hi));
+// streams of the chosen zone in full width, also where the zone line cuts them
+G.st.id='stg';el('use',{href:'#stg',mask:'url(#nz)','pointer-events':'none'},G.sx);
 for(const[c,w]of[['#222',4.5],['#ffd400',2.4]])el('path',{d:`M${D.cable[0][0]} ${-D.cable[0][1]}L${D.cable[1][0]} ${-D.cable[1][1]}`,stroke:c,'stroke-width':w,...NE,'pointer-events':'none'},G.cab);
 // places for contour heights: along the 10 m lines
 const HL=[];for(const[z,l]of D.ct)if(z%10==0)for(const q of l){let run=900;for(let i=2;i<q.length;i+=2){const dx=q[i]-q[i-2],dy=q[i+1]-q[i-1],n=Math.hypot(dx,dy);run+=n;if(run>1900&&n>4){run=0;const a=Math.max(0,i-8),b=Math.min(q.length-2,i+6);let t=Math.atan2(-(q[b+1]-q[a+1]),q[b]-q[a])*57.2958;if(t>90)t-=180;if(t<-90)t+=180;HL.push([z,q[i],-q[i+1],Math.round(t)])}}}
@@ -77,7 +79,7 @@ function draw(go=1){const{z,s,p}=sel,opt=(v,t,on)=>`<option value="${esc(v)}"${o
  const P=s?inS(sub[s]):[];$('p').disabled=!P.length;$('p').innerHTML=!s?opt('','Choose a subdivision first'):!P.length?opt('','No parcel lies mainly here'):opt('',P.length>1?`All ${P.length} parcels`:'Choose the parcel',!p)+P.map(q=>opt(q.id,`${q.id} – ${pPhs(q)} – ${ha(q.a)} ha`,q.id==p)).join('');
  $('back').disabled=z==null;const c=[['Whole site',()=>pick()]];if(z!=null)c.push([Z[z].n.slice(0,6),()=>pick(z)]);if(s)c.push([sub[s].n,()=>pick(z,s)]);if(p)c.push([p,()=>0]);
  $('crumb').replaceChildren(...c.flatMap(([t,f],i)=>{const e=document.createElement(i<c.length-1?'button':'b');e.textContent=t;if(i<c.length-1)e.onclick=f;else e.setAttribute('aria-current','page');const g=document.createElement('i');g.textContent='>';return i?[g,e]:[e]}));
- const W=9e5,big=`M${-W} ${-W}H${W}V${W}H${-W}Z`;mask.setAttribute('d',cur?big+path(cur.g):'');hi.forEach(h=>h.setAttribute('d',cur&&(s||p)?path(cur.f||cur.g):''));
+ const W=9e5,big=`M${-W} ${-W}H${W}V${W}H${-W}Z`;mask.setAttribute('d',cur?big+path(cur.g):'');const zo=z!=null&&!s;G.sx.style.display=zo?'':'none';if(zo)nz.setAttribute('d',path(cur.g));hi.forEach(h=>h.setAttribute('d',cur&&(s||p)?path(cur.f||cur.g):''));
  layers();side();if(go){const b=cur?bb(cur.g):Z.map(q=>bb(q.g)).reduce((a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);fit(b,go===1)}else view();
  try{history.replaceState(null,'',z==null?location.pathname+location.search:'#'+[z+1,s,p].filter(Boolean).join('/'))}catch{}}
 function layers(){const on=(g,v)=>G[g].style.display=v?'':'none';on('fill',L.sub);on('sub',L.sub);on('hp',L.hp);on('st',L.st);on('sl',L.sl);on('rd',L.rd);on('ct',L.ct);on('zn',L.zn);on('cl',L.ct);const ids=sel.s?new Set(touch(sub[sel.s]).map(p=>p.id)):null;
