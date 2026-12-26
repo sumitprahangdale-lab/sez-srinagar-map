@@ -28,12 +28,12 @@ K04,Zone 1 Knowledge,Research institute,1.15,Crosses a boundary,Institutional us
 K05,Zone 1 Knowledge,College and learning centre,1.19,Crosses a boundary,Institutional use 1,Phase 1,84.7,Institutional use 2 (Phase 2) 15.0%
 K06,Zone 1 Knowledge,Student hostel and staff housing,0.55,Crosses a boundary,Institutional use 2,Phase 2,94.6,Institutional use 1 (Phase 1) 5.1%
 K07,Zone 1 Knowledge,Student hostel and staff housing,0.54,Inside,Institutional use 2,Phase 2,98.5,
-S01,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.41,Crosses a boundary,Eco zone 2,Phase 1,97.7,Sewage treatment plant 1 (Phase 1) 2.3%
-S02,Zone 4 Spiritual Community,Temple and halls,0.52,Crosses a boundary,Sewage treatment plant 1,Phase 1,47.3,Eco zone 2 (Phase 1) 44.8%; Spiritual zone 1 (Phase 1) 7.9%
-S03,Zone 4 Spiritual Community,Temple and halls,0.40,Crosses a boundary,Eco zone 2,Phase 1,51.5,Sewage treatment plant 1 (Phase 1) 47.2%
+S01,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.41,Crosses a boundary,Sewage treatment plant 1,Phase 1,82.2,Eco zone 2 (Phase 1) 17.8%
+S02,Zone 4 Spiritual Community,Temple and halls,0.52,Crosses a boundary,Eco zone 2,Phase 1,92.1,Spiritual zone 1 (Phase 1) 7.9%
+S03,Zone 4 Spiritual Community,Temple and halls,0.40,Inside,Eco zone 2,Phase 1,98.7,
 S04,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.55,Inside,Eco zone 2,Phase 1,99.7,
-S05,Zone 4 Spiritual Community,Temple and halls,0.55,Crosses a boundary,Eco zone 2,Phase 1,94.6,Spiritual zone 1 (Phase 1) 5.4%
-S06,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.59,Crosses a boundary,Spiritual zone 1,Phase 1,74.5,Eco zone 2 (Phase 1) 25.5%
+S05,Zone 4 Spiritual Community,Temple and halls,0.55,Crosses a boundary,Eco zone 2,Phase 1,76.8,Sewage treatment plant 1 (Phase 1) 17.8%; Spiritual zone 1 (Phase 1) 5.4%
+S06,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.59,Crosses a boundary,Spiritual zone 1,Phase 1,74.5,Eco zone 2 (Phase 1) 25.1%
 S07,Zone 4 Spiritual Community,Temple and halls,0.60,Crosses a boundary,Eco zone 2,Phase 1,73.8,Spiritual zone 2 (Phase 1) 25.2%
 S08,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.50,Crosses a boundary,"Phase 2, private land",Phase 2,51.2,Eco zone 2 (Phase 1) 48.3%
 S09,Zone 4 Spiritual Community,Temple and halls,0.48,Crosses a boundary,Spiritual zone 1,Phase 1,95.3,Eco zone 2 (Phase 1) 4.7%
@@ -61,21 +61,21 @@ S30,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.52,Crosses a bounda
 S31,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.55,Inside,Eco zone 2,Phase 1,97.6,
 S32,Zone 4 Spiritual Community,Ashram and dharamshala,0.55,Inside,Spiritual zone 1,Phase 1,98.4,
 S33,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.46,Inside,"Phase 2, private land",Phase 2,100.0,
-S34,Zone 4 Spiritual Community,Congregation ground,0.53,Crosses a boundary,Fire station,Phase 1,50.1,Spiritual zone 2 (Phase 1) 43.5%; Parking (Phase 1) 4.7%
-S35,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.46,Crosses a boundary,Spiritual zone 2,Phase 1,52.7,"Phase 2, private land (Phase 2) 34.6%; Utility plot 2 (Phase 1) 11.6%"
+S34,Zone 4 Spiritual Community,Congregation ground,0.53,Crosses a boundary,Fire station,Phase 1,50.1,Water treatment plant (Phase 1) 40.3%; Parking (Phase 1) 4.7%; Spiritual zone 2 (Phase 1) 3.1%
+S35,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.46,Crosses a boundary,Utility plot 2,Phase 1,64.3,"Phase 2, private land (Phase 2) 34.6%"
 S36,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.56,Crosses a boundary,"Phase 2, private land",Phase 2,49.3,"Phase 2, government land (Phase 2) 49.2%"
 S37,Zone 4 Spiritual Community,Ashram and dharamshala,0.52,Crosses a boundary,Eco zone 2,Phase 1,50.8,Spiritual zone 1 (Phase 1) 49.2%
 S38,Zone 4 Spiritual Community,Ashram and dharamshala,0.51,Inside,Eco zone 2,Phase 1,99.4,
 S39,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.48,Inside,"Phase 2, private land",Phase 2,100.0,
-S40,Zone 4 Spiritual Community,Ashram and dharamshala,0.48,Crosses a boundary,Spiritual zone 2,Phase 1,76.4,Helipad (Phase 1) 19.9%; Water treatment plant (Phase 1) 3.1%
+S40,Zone 4 Spiritual Community,Ashram and dharamshala,0.48,Crosses a boundary,Water treatment plant,Phase 1,62.3,Helipad (Phase 1) 36.2%
 S41,Zone 4 Spiritual Community,Ashram and dharamshala,0.46,Inside,Spiritual zone 1,Phase 1,98.8,
 S42,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.54,Crosses a boundary,"Phase 2, private land",Phase 2,55.9,"Phase 2, government land (Phase 2) 43.1%"
-S43,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.49,Crosses a boundary,"Phase 2, private land",Phase 2,62.2,Spiritual zone 2 (Phase 1) 26.2%; Wetland and water courts (Phase 1) 10.7%
+S43,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.49,Crosses a boundary,"Phase 2, private land",Phase 2,62.2,Utility plot 2 (Phase 1) 26.2%; Wetland and water courts (Phase 1) 10.7%
 S44,Zone 4 Spiritual Community,Ashram and dharamshala,0.51,Crosses a boundary,Spiritual zone 1,Phase 1,97.3,Eco zone 2 (Phase 1) 2.4%
 S45,Zone 4 Spiritual Community,Ashram and dharamshala,0.51,Crosses a boundary,Eco zone 2,Phase 1,54.2,Retention pond (Phase 1) 44.1%
-S46,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.54,Crosses a boundary,Helipad,Phase 1,56.7,Water treatment plant (Phase 1) 27.1%; Spiritual zone 2 (Phase 1) 15.7%
+S46,Zone 4 Spiritual Community,"Park, Tapovan and herb garden",0.54,Crosses a boundary,Helipad,Phase 1,87.0,Water treatment plant (Phase 1) 12.0%
 S47,Zone 4 Spiritual Community,"Resorts, hotels and stays",0.23,Crosses a boundary,"Phase 2, private land",Phase 2,51.1,"Phase 2, government land (Phase 2) 35.7%; Utility plot 1 (Phase 1) 7.7%; Spiritual zone 2 (Phase 1) 4.0%"
-S48,Zone 4 Spiritual Community,Ashram and dharamshala,0.52,Inside,Water treatment plant,Phase 1,99.0,
+S48,Zone 4 Spiritual Community,Ashram and dharamshala,0.52,Inside,Water treatment plant,Phase 1,98.7,
 S49,Zone 4 Spiritual Community,Ashram and dharamshala,0.52,Crosses a boundary,Retention pond,Phase 1,68.8,Spiritual zone 1 (Phase 1) 23.0%; Eco zone 2 (Phase 1) 7.0%
 S50,Zone 4 Spiritual Community,Ashram and dharamshala,0.48,Crosses a boundary,Spiritual zone 2,Phase 1,81.3,"Utility plot 1 (Phase 1) 10.0%; Phase 2, private land (Phase 2) 6.1%; Phase 2, government land (Phase 2) 2.3%"
 S51,Zone 4 Spiritual Community,Commercial and craft bazaar,0.67,Inside,"Phase 2, private land",Phase 2,100.0,
