@@ -27,18 +27,17 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `index.html` | Page and styles |
 | `app.js` | The tool |
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
-| `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, subdivision and parcel, with details at each level. It works on its own too |
-| `subdivisions.json` | Its data: 45 subdivisions, 110 parcels, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
-| `parcel_links.csv` | Which subdivision each parcel lies in, and the parcels that cross a boundary |
+| `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, land use and subdivision, with details at each level. It works on its own too |
+| `subdivisions.json` | Its data: 45 subdivisions, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
 | `project.json` | Optional. Your saved land use, edits and styles |
 
 ## Zone plan
 
-Open the tab **Zone plan**. Choose Land use, Zone, Subdivision and Parcel at the top, or tap the map. The address keeps the selection and the area, for example `subdivisions.html#2/A1-P1&a=72.412` or `subdivisions.html#&u=Parking`.
+Open the tab **Zone plan**. Choose Land use, Zone and Subdivision at the top, or tap the map. The address keeps the selection and the area, for example `subdivisions.html#2/A1-P1&a=72.412` or `subdivisions.html#&u=Parking`.
 
 - **76.29 ha | 72.412 ha** changes the figures, not the map. For 72.412 ha each zone area is divided by 1 + its percentage (Zone 1 10.8%, Zone 2 4.1%, Zone 3 12.1%, Zone 4 2.0%), then all zones are multiplied by one factor so the total is exact. Everything inside a zone is reduced in the same proportion.
 - The outlines on the map add up to 76.82 ha, the khasra records to 76.29 ha. The figures for 76.29 ha use the map outlines.
-- **Land use** highlights one use in all zones. Narrow it by zone, subdivision and parcel.
+- **Land use** highlights one use in all zones. Narrow it by zone and subdivision.
 - **Print / Export** makes one sheet of the current selection: A4 or A3, PDF (vector) or PNG, with or without the table. The layers that are switched on are printed.
 - Built-up area, population, parking and infrastructure follow the Excel "SEZ Srinagar masterplan simple": developable land below 40° × FAR, SP 7:2026 occupant loads, Uttarakhand parking norm on 4 levels. The rules are in `RULE` in `subdivisions.js`, the reduction in `red` and `target` in `subdivisions.json`.
 - Phase 2 has no fill, only hatching in the colour of its zone.
