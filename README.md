@@ -27,7 +27,6 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `index.html` | Page and styles |
 | `app.js` | The tool |
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
-| `parcels.html` | The **Parcel plan** section: parcels, land use balance, cut and combine, and map export by zone, land use, green area and parcel. It works on its own too |
 | `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, subdivision and parcel, with details at each level. It works on its own too |
 | `subdivisions.json` | Its data: 45 subdivisions, 110 parcels, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
 | `parcel_links.csv` | Which subdivision each parcel lies in, and the parcels that cross a boundary |
@@ -45,9 +44,7 @@ Open the tab **Zone plan**. Choose Land use, Zone, Subdivision and Parcel at the
 - Phase 2 has no fill, only hatching in the colour of its zone.
 - **Slope 40° and above** is for display. Slope shares come from the 4 m slope grid. Buildable is land below 30° without roads, streams and buffers.
 
-## Parcel plan
-
-Open the tab **Parcels**. Tap a parcel to see its land use percentages or change its function. Under **Print and export maps**, tick zones, land uses, green areas or parcels and save them as one PDF, as images or as SVG. Changes are kept in the visitor's own browser.
+## Sources
 
 The cable car line and power line strips are traced from the draft SMEC map SMEC/UIIDB/SRN/MAP/019, October 2026.
 
