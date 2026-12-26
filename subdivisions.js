@@ -9,6 +9,7 @@ const COV=.4,FLOORS=3; // 40% ground coverage; 3 floors within 9 m is the rule o
 const FAR={'Institutional':[1.9,1.9,1.6,1.35],'Hospital and clinic':[1.6],'Commercial and craft bazaar':[1.9],'Group housing':[1.4],'Speculative commercial and healthcare':[1.9,1.6],'Integrated resort':[1],'Eco village':[1],'Fire station':[1.6],'Eco zone, green':0,'Retention pond':0,'Wetland and water courts':0,'Helipad':0,
  'College and learning centre':[1.9],'Research institute':[1.9],'Gurukul':[1.6],'Student hostel and staff housing':[1.35],'Resorts, hotels and stays':[1],'Fire, command and substation plot':[1.6],'Temple and halls':[2],'Ashram and dharamshala':[2],'Congregation ground':0,'Park, Tapovan and herb garden':0,'Parking and bus stop':0,'Green, no building':0};
 const COL={'Institutional':'#9ad1b9','Hospital and clinic':'#f08a8a','Commercial and craft bazaar':'#7fb0ea','Group housing':'#ffe08a','Speculative commercial and healthcare':'#b6bfeb','Integrated resort':'#f5a65b','Eco village':'#d3dd7a','Eco therapeutic':'#f2a9c4','Spiritual':'#c58ad0','Eco zone, green':'#9cc97a','Phase 2, use not set':'#d6d6d6','Water treatment plant':'#3f97a3','Sewage treatment plant':'#8a6b4a','Fire station':'#d9483b','Utility plot':'#8f9aa1','Cable car station':'#ffd400','Retention pond':'#2f9fd0','Helipad':'#5b6166','Wetland and water courts':'#7fd6cf'};
+const STEEP='#c4006a';
 const CORE=[['Institutional'],['Hospital and clinic','Commercial and craft bazaar','Speculative commercial and healthcare'],['Integrated resort','Eco village','Eco therapeutic'],['Spiritual']];
 const SN=['Below 30°','30–35°','35–45°','45° and above'],SC=['#8fbf6a','#f2d24b','#e58a4a','#8f3636'],CN=['0–30°','30–35°','35–40°','40–45°','above 45°'];
 const Z=D.zones,SU=D.subs,PA=D.par,sub=Object.fromEntries(SU.map(s=>[s.id,s])),par=Object.fromEntries(PA.map(p=>[p.id,p]));
@@ -18,16 +19,18 @@ const pPh=p=>{const t=[0,0,0];p.l.forEach(([i,a])=>t[sub[i].ph]+=a);const q=t[2]
 const built=(b,use)=>{const f=FAR[use];if(f===0)return{none:1};const fp=COV*b;if(!f)return{fp};const lo=Math.min(...f),hi=Math.max(...f),cap=FLOORS*fp;if(lo!=hi&&lo*b<cap)return{fp};return{fp,bu:Math.min(cap,lo*b),far:lo==hi?String(lo):lo+' to '+hi,by:cap<=lo*b?'floors':'far'}};
 
 // ---------- state and map
-let sel={z:null,s:null,p:null},vb=[0,0,1,1],k=1,anim;const L={sub:1,par:0,rd:1,st:1,ct:1,hp:1,zn:1};
+let sel={z:null,s:null,p:null},vb=[0,0,1,1],k=1,anim;const L={sub:1,par:0,sl:1,rd:1,st:1,ct:1,hp:1,zn:1};
 const X=v=>v,Y=v=>-v,ring=r=>{let s='';for(let i=0;i<r.length;i+=2)s+=(i?'L':'M')+r[i]+' '+-r[i+1];return s+'Z'},path=g=>g.map(p=>p.map(ring).join('')).join('');
 const bb=g=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of g)for(const r of p)for(let i=0;i<r.length;i+=2){a=Math.min(a,r[i]);c=Math.max(c,r[i]);b=Math.min(b,-r[i+1]);d=Math.max(d,-r[i+1])}return[a,b,c,d]};
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);p?.append(e);return e},svg=$('svg'),NE={'vector-effect':'non-scaling-stroke'};
 const defs=el('defs',{},svg),hat=el('pattern',{id:'hat',patternUnits:'userSpaceOnUse',width:9,height:9},defs);el('path',{d:'M0 0V9',stroke:'#333',opacity:.55,'stroke-width':1.5},hat);
-const G={};for(const i of['out','fill','hp','st','ct','rd','par','sub','zn','cab','mask','hi','cl','lb'])G[i]=el('g',{},svg);
+const G={};for(const i of['out','fill','hp','st','sl','ct','rd','par','sub','zn','cab','mask','hi','cl','lb'])G[i]=el('g',{},svg);
 el('path',{d:path(D.roads_out),fill:'#c9ccce'},G.out);
 for(const s of SU)el('path',{d:path(s.g),fill:COL[s.u]||'#ddd','fill-rule':'evenodd','data-s':s.id,class:'sh'},G.fill);
 el('path',{d:path(D.priv),fill:'url(#hat)','pointer-events':'none','fill-rule':'evenodd'},G.hp);
 el('path',{d:path(D.streams),fill:'#9fd5f0','pointer-events':'none','fill-rule':'evenodd'},G.st);
+// slope of 40° and above, from the slope layer in layers.json. Display only: no figure uses it
+el('path',{d:path(D.slope40),fill:STEEP,'fill-opacity':.58,'pointer-events':'none','fill-rule':'evenodd'},G.sl);
 const cp=m=>D.ct.filter(c=>(c[0]%10==0)==m).flatMap(c=>c[1]).map(q=>{let t='';for(let i=0;i<q.length;i+=2)t+=(i?'L':'M')+q[i]+' '+-q[i+1];return t}).join('');
 for(const m of[false,true])el('path',{d:cp(m),fill:'none',stroke:'#8a5a2c','stroke-width':m?.9:.5,'stroke-opacity':.65,...NE},G.ct);G.ct.setAttribute('pointer-events','none');
 el('path',{d:path(D.roads),fill:'#33383c','pointer-events':'none','fill-rule':'evenodd'},G.rd);
@@ -40,22 +43,15 @@ for(const[c,w]of[['#222',4.5],['#ffd400',2.4]])el('path',{d:`M${D.cable[0][0]} $
 // places for contour heights: along the 10 m lines
 const HL=[];for(const[z,l]of D.ct)if(z%10==0)for(const q of l){let run=900;for(let i=2;i<q.length;i+=2){const dx=q[i]-q[i-2],dy=q[i+1]-q[i-1],n=Math.hypot(dx,dy);run+=n;if(run>1900&&n>4){run=0;const a=Math.max(0,i-8),b=Math.min(q.length-2,i+6);let t=Math.atan2(-(q[b+1]-q[a+1]),q[b]-q[a])*57.2958;if(t>90)t-=180;if(t<-90)t+=180;HL.push([z,q[i],-q[i+1],Math.round(t)])}}}
 const cx=document.createElement('canvas').getContext('2d'),tw=(t,s,b)=>{cx.font=`${b?700:500} ${s}px Barlow,system-ui,sans-serif`;return cx.measureText(t).width};
-const wrap=(t,n)=>{const o=[];let l='';for(const w of t.split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o};
 function labels(){
  G.lb.replaceChildren();G.cl.replaceChildren();const W=svg.clientWidth,H=svg.clientHeight,small=W<620,box=[],free=(a,b,c,d)=>a>2&&b>2&&c<W-2&&d<H-2&&!box.some(q=>a<q[2]+3&&c>q[0]-3&&b<q[3]+3&&d>q[1]-3),R=$('mapbox').getBoundingClientRect();
  for(const e of[$('zoom'),$('lay'),$('leg'),$('sb')]){const r=e.getBoundingClientRect();if(r.width)box.push([r.left-R.left,r.top-R.top,r.right-R.left,r.bottom-R.top])}
- const px=p=>[(p[0]-vb[0])/k,(-p[1]-vb[1])/k],put=(pts,lines,fs,at,must,lead=1)=>{const w=Math.max(...lines.map(t=>tw(t,fs,1)))+10,h=lines.length*fs*1.18+6;
-  for(const p of pts){const[x,y]=px(p);if(x<-30||y<-30||x>W+30||y>H+30)continue;const off=[[0,0]];if(lead)for(const r of[1,1.7,2.6])for(const[a,b]of[[0,-1],[0,1],[1,0],[-1,0],[.8,-.8],[-.8,-.8],[.8,.8],[-.8,.8]])off.push([a*(w/2+12)*r,b*(h/2+12)*r]);
-   for(const[a,b]of off){const X0=x+a-w/2,Y0=y+b-h/2;if(!free(X0,Y0,X0+w,Y0+h))continue;box.push([X0,Y0,X0+w,Y0+h]);const g=el('g',{transform:`translate(${vb[0]} ${vb[1]}) scale(${k})`,class:'lb',...at},G.lb);if(Math.hypot(a,b)>24){el('path',{d:`M${x} ${y}L${x+a} ${y+b}`,stroke:'#222','stroke-width':1},g);el('circle',{cx:x,cy:y,r:2.4,fill:'#222'},g)}
-    el('rect',{x:X0,y:Y0,width:w,height:h,rx:2,fill:'#fff','fill-opacity':.84},g);lines.forEach((t,i)=>{el('text',{x:x+a,y:Y0+3+fs*(i*1.18+.95),'font-size':fs,'font-weight':700,'text-anchor':'middle',fill:'#111','font-family':'Barlow,system-ui,sans-serif'},g).textContent=t});return 1}}return 0};
+ const px=p=>[(p[0]-vb[0])/k,(-p[1]-vb[1])/k];
  const inz=(a,b)=>{const x=vb[0]+a*k,y=-(vb[1]+b*k);return Z.some(z=>z.g.some(p=>{let c=0;for(const r of p)for(let i=0,n=r.length,j=n-2;i<n;j=i,i+=2)if((r[i+1]>y)!=(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c^=1;return c}))};
  const zlab=(z,i,fs)=>{const T=[fs<13?z.n.slice(0,6):z.n,ha(z.a)+' ha'],w=Math.max(...T.map(t=>tw(t,fs,1)))+10,h=2*fs*1.18+6,q=z.c||=SU.filter(t=>t.z==i&&!t.plot).sort((a,b)=>b.a-a.a)[0].c[0],[x,y]=px(q);for(let R=40;R<330;R+=12)for(const[a,b]of[[.72,-.7],[-.72,.7],[.95,-.3],[-.95,.3],[.3,-.95],[-.3,.95]]){const cX=x+a*(R+w/2),cY=y+b*(R+h/2),X0=cX-w/2,Y0=cY-h/2;if(!free(X0,Y0,X0+w,Y0+h))continue;let hit=0;for(let u=0;u<=6&&!hit;u++)for(let v=0;v<=2;v++)if(inz(X0+w*u/6,Y0+h*v/2)){hit=1;break}if(hit)continue;box.push([X0,Y0,X0+w,Y0+h]);const g=el('g',{transform:`translate(${vb[0]} ${vb[1]}) scale(${k})`,class:'lb','data-z':i},G.lb);el('path',{d:`M${x} ${y}L${cX} ${cY}`,stroke:'#222','stroke-width':1.2},g);el('circle',{cx:x,cy:y,r:3.2,fill:'#222'},g);el('rect',{x:X0,y:Y0,width:w,height:h,rx:2,fill:'#fff','fill-opacity':.95,stroke:'#222','stroke-width':.8},g);T.forEach((t,i)=>{el('text',{x:cX,y:Y0+3+fs*(i*1.18+.95),'font-size':fs,'font-weight':700,'text-anchor':'middle',fill:'#111','font-family':'Barlow,system-ui,sans-serif'},g).textContent=t});return}};
- const f=small?11:13,S=(s,o={})=>put(s.c,[...wrap(s.n,24),ph(s),ha(s.a)+' ha'],s.plot?f-1.5:f,{'data-s':s.id},0,o.lead??1);
- if(sel.p){const p=par[sel.p];put([p.c],[p.id,pPhs(p),ha(p.a)+' ha'],f,{'data-p':p.id})}
- else if(sel.s){const s=sub[sel.s];S(s);for(const p of touch(s))put([p.c],[p.id],f-1.5,{'data-p':p.id},0,0)}
- else{if(sel.z==null)Z.forEach((z,i)=>zlab(z,i,f+1));
-  if(L.sub)for(const s of SU.filter(s=>sel.z==null||s.z==sel.z).sort((a,b)=>b.a-a.a)){const b=bb(s.g);if(sel.z!=null||k<15&&Math.max(b[2]-b[0],b[3]-b[1])/k>150)S(s,{lead:sel.z!=null})}
-  if(L.par&&k<15)for(const p of PA.filter(p=>sel.z==null||p.z==sel.z))put([p.c],[p.id],f-2,{'data-p':p.id},0,0)}
+ const f=small?11:13;
+ // the map carries no subdivision or parcel labels, only the zone names of the whole-site view
+ if(sel.z==null)Z.forEach((z,i)=>zlab(z,i,f+1));
  if(L.ct&&k<16){const F=10;for(const[z,x,y,t]of HL){const a=(x-vb[0])/k,b=(y-vb[1])/k;if(!free(a-13,b-8,a+13,b+8))continue;if(box.some(q=>q.c&&Math.hypot(q.c[0]-a,q.c[1]-b)<95))continue;const q=[a-13,b-8,a+13,b+8];q.c=[a,b];box.push(q);const e=el('text',{x,y,transform:`rotate(${t} ${x} ${y})`,dy:F*k*.35,'font-size':F*k,'text-anchor':'middle',fill:'#6b3d14',stroke:'#fff','stroke-width':2.6*k,'paint-order':'stroke','stroke-linejoin':'round','font-family':'Barlow,system-ui,sans-serif','font-weight':500},G.cl);e.textContent=z}}
  G.cl.setAttribute('pointer-events','none');
  const t=[10,20,50,100,200,500].find(v=>v*10/k>=60)||500,e=$('sb').lastElementChild;e.style.width=t*10/k+'px';e.textContent=t+' m'}
@@ -80,16 +76,16 @@ function draw(go=1){const{z,s,p}=sel,opt=(v,t,on)=>`<option value="${esc(v)}"${o
  const W=9e5,big=`M${-W} ${-W}H${W}V${W}H${-W}Z`;mask.setAttribute('d',cur?big+path(cur.g):'');hi.forEach(h=>h.setAttribute('d',cur&&(s||p)?path(cur.g):''));
  layers();side();if(go){const b=cur?bb(cur.g):Z.map(q=>bb(q.g)).reduce((a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);fit(b,go===1)}else view();
  try{history.replaceState(null,'',z==null?location.pathname+location.search:'#'+[z+1,s,p].filter(Boolean).join('/'))}catch{}}
-function layers(){const on=(g,v)=>G[g].style.display=v?'':'none';on('fill',L.sub);on('sub',L.sub);on('hp',L.hp);on('st',L.st);on('rd',L.rd);on('ct',L.ct);on('zn',L.zn);on('cl',L.ct);const ids=sel.s?new Set(touch(sub[sel.s]).map(p=>p.id)):null;
+function layers(){const on=(g,v)=>G[g].style.display=v?'':'none';on('fill',L.sub);on('sub',L.sub);on('hp',L.hp);on('st',L.st);on('sl',L.sl);on('rd',L.rd);on('ct',L.ct);on('zn',L.zn);on('cl',L.ct);const ids=sel.s?new Set(touch(sub[sel.s]).map(p=>p.id)):null;
  G.par.style.display=L.par||sel.s?'':'none';for(const e of G.par.children){const v=ids?ids.has(e.dataset.p):1;e.style.display=v?'':'none';e.setAttribute('stroke-dasharray',L.par?'none':'5 3')}}
 $('z').onchange=e=>pick(e.target.value===''?null:+e.target.value);$('s').onchange=e=>e.target.value?pickS(e.target.value):pick(sel.z);$('p').onchange=e=>e.target.value?pickP(e.target.value):pick(sel.z,sel.s);$('back').onclick=()=>pick();
 addEventListener('keydown',e=>{if(e.key=='Escape'&&e.target.tagName!='SELECT')sel.p?pick(sel.z,sel.s):sel.s?pick(sel.z):pick()});
-$('lay').lastElementChild.innerHTML=[['sub','Subdivisions'],['par','Parcels'],['rd','Roads'],['st','Streams and buffers'],['ct','Contours, 5 m'],['hp','Private land hatching'],['zn','Zone boundaries']].map(([i,t])=>`<label><input type="checkbox" data-l="${i}"${L[i]?' checked':''}>${t}</label>`).join('');
+$('lay').lastElementChild.innerHTML=[['sub','Subdivisions'],['par','Parcels'],['rd','Roads'],['st','Streams and buffers'],['ct','Contours, 5 m'],['sl','Slope 40° and above'],['hp','Private land hatching'],['zn','Zone boundaries']].map(([i,t])=>`<label><input type="checkbox" data-l="${i}"${L[i]?' checked':''}>${t}</label>`).join('');
 $('lay').onchange=e=>{L[e.target.dataset.l]=+e.target.checked;layers();legend();labels()};$('lay').ontoggle=$('leg').ontoggle=()=>labels();
 
 // ---------- legend
 function legend(){const b=(i,t)=>`<p><svg viewBox="0 0 26 14">${i}</svg>${t}</p>`,r=(c,x='')=>`<rect x=".5" y=".5" width="25" height="13" fill="${c}" stroke="#333" stroke-width=".8"/>${x}`,l=(c,w,d='')=>`<path d="M0 7H26" stroke="${c}" stroke-width="${w}" ${d}/>`,us=[...new Set(SU.filter(s=>sel.z==null||s.z==sel.z).map(s=>s.u))].sort((a,b)=>Object.keys(COL).indexOf(a)-Object.keys(COL).indexOf(b));
- $('leg').lastElementChild.innerHTML=(L.sub?us.map(u=>b(r(COL[u]),esc(u))).join(''):'')+(L.hp?b(r('#fff','<path d="M3 13 14 1M11 13 22 1M19 13 25 6.5" stroke="#333" stroke-width="1"/>'),'Private land (Phase 2)'):'')+(L.rd?b(r('#33383c'),'Official road'):'')+(L.st?b(r('#9fd5f0'),'Stream and buffer'):'')+(L.zn?b(l('#c22222',2.4),'Zone boundary'):'')+(L.sub?b(l('#111',3),'Subdivision boundary'):'')+(L.par||sel.s?b(l('#274b57',1.4,L.par?'':'stroke-dasharray="4 2.5"'),'Parcel'):'')+(L.ct?b(l('#8a5a2c',1),'Contours, 5 m'):'')+b(l('#222',4)+l('#ffd400',2.2),'Cable car line')}
+ $('leg').lastElementChild.innerHTML=(L.sub?us.map(u=>b(r(COL[u]),esc(u))).join(''):'')+(L.hp?b(r('#fff','<path d="M3 13 14 1M11 13 22 1M19 13 25 6.5" stroke="#333" stroke-width="1"/>'),'Private land (Phase 2)'):'')+(L.rd?b(r('#33383c'),'Official road'):'')+(L.st?b(r('#9fd5f0'),'Stream and buffer'):'')+(L.sl?b(`<rect x=".5" y=".5" width="25" height="13" fill="${STEEP}" fill-opacity=".58" stroke="#333" stroke-width=".8"/>`,'Slope 40° and above'):'')+(L.zn?b(l('#c22222',2.4),'Zone boundary'):'')+(L.sub?b(l('#111',3),'Subdivision boundary'):'')+(L.par||sel.s?b(l('#274b57',1.4,L.par?'':'stroke-dasharray="4 2.5"'),'Parcel'):'')+(L.ct?b(l('#8a5a2c',1),'Contours, 5 m'):'')+b(l('#222',4)+l('#ffd400',2.2),'Cable car line')}
 
 // ---------- details
 const add=a=>{const t={a:0,rd:0,st:0,s:[0,0,0,0],net:[0,0,0,0],o:[0,0,0,0]};for(const x of a){t.a+=x.a;t.rd+=x.rd;t.st+=x.st;for(let i=0;i<4;i++){t.s[i]+=x.s[i];t.net[i]+=x.net[i];t.o[i]+=x.o[i]}}t.gr=sum(a.map(green));t.bl=sum(a.map(bld));return t};
