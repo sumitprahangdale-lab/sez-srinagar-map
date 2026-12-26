@@ -1,7 +1,7 @@
 // Zone plan: whole site > zone or land use > subdivision. Data: subdivisions.json
 (async()=>{
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),sum=a=>a.reduce((x,y)=>x+y,0);
-let D;try{D=window.SUBDATA||await(await fetch('subdivisions.json')).json()}catch{$('main').innerHTML='<p id="err">The map data did not load. Check that subdivisions.json is in the same folder, then reload the page.</p>';return}
+let D;try{D=window.SUBDATA||await(await fetch('subdivisions.json?v=cf9ac822')).json()}catch{$('main').innerHTML='<p id="err">The map data did not load. Check that subdivisions.json is in the same folder, then reload the page.</p>';return}
 
 // ---------- rules, the same as in "SEZ Srinagar final calculation with Phase 2.xlsx"
 const COV=.4; // guide value for the ground coverage
