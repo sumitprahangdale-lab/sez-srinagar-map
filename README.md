@@ -28,7 +28,18 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `app.js` | The tool |
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
 | `parcels.html` | The **Parcel plan** section: parcels, land use balance, cut and combine, and map export by zone, land use, green area and parcel. It works on its own too |
+| `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, subdivision and parcel, with details at each level. It works on its own too |
+| `subdivisions.json` | Its data: 31 subdivisions, 110 parcels, roads, streams, contours (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
+| `parcel_links.csv` | Which subdivision each parcel lies in, and the parcels that cross a boundary |
 | `project.json` | Optional. Your saved land use, edits and styles |
+
+## Zone plan
+
+Open the tab **Zone plan**. Choose Zone, Subdivision and Parcel at the top, or tap the map. The address keeps the selection, for example `subdivisions.html#2/A1-P1`.
+
+- Areas come from the geometry in UTM 44N. Slope shares come from the 4 m slope grid.
+- Buildable is land below 30° without roads, streams and buffers. 30–35° is limited construction, 35–45° is green, 45° and above is protected green.
+- Maximum footprint is 40% of buildable land. Built-up area is the lower of FAR and 3 floors, both taken from the Parcels tab. Uses without a FAR show "Not set".
 
 ## Parcel plan
 
