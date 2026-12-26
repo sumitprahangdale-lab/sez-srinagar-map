@@ -29,19 +29,21 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
 | `parcels.html` | The **Parcel plan** section: parcels, land use balance, cut and combine, and map export by zone, land use, green area and parcel. It works on its own too |
 | `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, subdivision and parcel, with details at each level. It works on its own too |
-| `subdivisions.json` | Its data: 31 subdivisions, 110 parcels, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
+| `subdivisions.json` | Its data: 45 subdivisions, 110 parcels, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
 | `parcel_links.csv` | Which subdivision each parcel lies in, and the parcels that cross a boundary |
 | `project.json` | Optional. Your saved land use, edits and styles |
 
 ## Zone plan
 
-Open the tab **Zone plan**. Choose Zone, Subdivision and Parcel at the top, or tap the map. The address keeps the selection, for example `subdivisions.html#2/A1-P1`.
+Open the tab **Zone plan**. Choose Land use, Zone, Subdivision and Parcel at the top, or tap the map. The address keeps the selection and the area, for example `subdivisions.html#2/A1-P1&a=72.412` or `subdivisions.html#&u=Parking`.
 
-- The map has no subdivision or parcel labels. Names, numbers, phases and areas are in the dropdowns, the details panel and the legend.
-- **Slope 40° and above** is the classes 40–45° and Above 45° of the slope layer in `layers.json`, clipped to the site. It is for display only: no figure uses it.
-- Areas come from the geometry in UTM 44N. Slope shares come from the 4 m slope grid.
-- Buildable is land below 30° without roads, streams and buffers. 30–35° is limited construction, 35–45° is green, 45° and above is protected green.
-- Maximum footprint is 40% of buildable land. Built-up area is the lower of FAR and 3 floors, both taken from the Parcels tab. Uses without a FAR show "Not set".
+- **76.29 ha | 72.412 ha** changes the figures, not the map. For 72.412 ha each zone area is divided by 1 + its percentage (Zone 1 10.8%, Zone 2 4.1%, Zone 3 12.1%, Zone 4 2.0%), then all zones are multiplied by one factor so the total is exact. Everything inside a zone is reduced in the same proportion.
+- The outlines on the map add up to 76.82 ha, the khasra records to 76.29 ha. The figures for 76.29 ha use the map outlines.
+- **Land use** highlights one use in all zones. Narrow it by zone, subdivision and parcel.
+- **Print / Export** makes one sheet of the current selection: A4 or A3, PDF (vector) or PNG, with or without the table. The layers that are switched on are printed.
+- Built-up area, population, parking and infrastructure follow the Excel "SEZ Srinagar masterplan simple": developable land below 40° × FAR, SP 7:2026 occupant loads, Uttarakhand parking norm on 4 levels. The rules are in `RULE` in `subdivisions.js`, the reduction in `red` and `target` in `subdivisions.json`.
+- Phase 2 has no fill, only hatching in the colour of its zone.
+- **Slope 40° and above** is for display. Slope shares come from the 4 m slope grid. Buildable is land below 30° without roads, streams and buffers.
 
 ## Parcel plan
 
