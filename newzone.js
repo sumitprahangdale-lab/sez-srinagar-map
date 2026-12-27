@@ -1,7 +1,7 @@
 // New zone map: whole site > zone or land use > subdivision. Data: newzone.json. The old zone map is subdivisions.html
 (async()=>{
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),sum=a=>a.reduce((x,y)=>x+y,0);
-let D;try{D=await(await fetch('newzone.json?v=aa5ed8a3')).json()}catch{$('main').innerHTML='<p id="err">The map data did not load. Check that newzone.json is in the same folder, then reload the page.</p>';return}
+let D;try{D=await(await fetch('newzone.json?v=3213dd5c')).json()}catch{$('main').innerHTML='<p id="err">The map data did not load. Check that newzone.json is in the same folder, then reload the page.</p>';return}
 
 // ---------- rules, the same as in "SEZ Srinagar land use and calculation.xlsx"
 const COV=.4; // guide value for the ground coverage
@@ -118,7 +118,7 @@ function draw(go=1){const{z,s,u,p}=sel,SP=PS(p),opt=(v,t,on)=>`<option value="${
 
  $('back').disabled=z==null&&!u&&!p;const c=[['Whole site',clear]];if(p)c.push(['Phase '+p,()=>pick(null,null,null,p)]);if(u)c.push([u,()=>pick(null,null,u)]);if(z!=null)c.push([Z[z].n.slice(0,6),()=>pick(z)]);if(s)c.push([sub[s].n,()=>pick(z,s)]);
  $('crumb').replaceChildren(...c.flatMap(([t,f],i)=>{const e=document.createElement(i<c.length-1?'button':'b');e.textContent=t;if(i<c.length-1)e.onclick=f;else e.setAttribute('aria-current','page');const g=document.createElement('i');g.textContent='>';return i?[g,e]:[e]}));
- const W=9e5,big=`M${-W} ${-W}H${W}V${W}H${-W}Z`;mask.setAttribute('d',cur?big+path(cur.g):'');const zo=z!=null&&!s&&!u&&!p;G.sx.style.display=zo?'':'none';if(zo)nz.setAttribute('d',path(Z[z].g));hi.forEach(h=>h.setAttribute('d',cur&&(s||u)?path(cur.f||cur.g):''));
+ const W=9e5,big=`M${-W} ${-W}H${W}V${W}H${-W}Z`;mask.setAttribute('d',cur?big+path(cur.g):'');const zo=z!=null&&!s&&!u&&!p;G.sx.style.display=zo?'':'none';if(zo)nz.setAttribute('d',path(Z[z].g));hi.forEach(h=>h.setAttribute('d',cur&&(s||u)?path(cur.g):''));
  layers();side();if(go){const b=cur?bb(cur.g):Z.map(q=>bb(q.g)).reduce((a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);fit(b,go===1)}else view();
  try{const q=[z==null?'':[z+1,s].filter(Boolean).join('/'),u&&'u='+encodeURIComponent(u),p&&'p='+p];history.replaceState(null,'',q.some(Boolean)?'#'+q.filter((x,i)=>!i||x).join('&'):location.pathname+location.search)}catch{}}
 function layers(){const on=(g,v)=>G[g].style.display=v?'':'none';on('fill',L.sub);on('sub',L.sub);on('hp',L.hp);on('st',L.st);for(let i=0;i<G.sl.children.length;i++)G.sl.children[i].style.display=L['s'+i]?'':'none';G.fill.style.opacity=slOn().length?.28:'';on('rd',L.rd);on('ct',L.ct);on('zn',L.zn);on('bd',L.bd);on('cl',L.ct);}
@@ -255,7 +255,7 @@ function sheet(g,W,H,tab,paper){const F=facts(),big=paper=='A3'?1.3:1,M=22*big,l
  if(L.rd)P(D.roads,{fill:ROAD(),stroke:'#4a4a4a',sw:.4*big});if(L.sub)for(const q of SU)P(q.f,{stroke:PLINE,sw:.5*big});if(L.bd){P(D.site,{stroke:SITE(),sw:1.6*big});for(const q of D.acq){const r=flat(q.g);if(r.length)gridP(g,r,3.6*big,FR,.5*big)}for(const q of D.acq)P(q.g,{stroke:'#111111',sw:.9*big})}if(L.zn)for(const q of Z)P(q.g,{stroke:ZLINE,sw:.6*big,dash:[7*big,2*big,1.5*big,2*big]});
  for(const p of D.entr){const[x,y]=tr(p),e=5*big,c=[];for(let i=0;i<24;i++)c.push(x+e*Math.cos(i*Math.PI/12),y+e*Math.sin(i*Math.PI/12));g.poly([c],{fill:'#00883f',stroke:'#ffffff',sw:big});g.poly([[x-.5*e,y-.18*e,x,y-.18*e,x,y-.55*e,x+.6*e,y,x,y+.55*e,x,y+.18*e,x-.5*e,y+.18*e]],{fill:'#ffffff'})}
  for(const[c,w]of[['#222222',2.8],['#ffd400',1.5]])g.poly([tr([...D.cable[0],...D.cable[1]])],{stroke:c,sw:w*big},false);
- if(cur){g.poly([[fx-5,fy-5,fx+fw+5,fy-5,fx+fw+5,fy+fh+5,fx-5,fy+fh+5],...cur.g.flatMap(q=>q.map(tr))],{fill:'#ffffff',fo:.74});if(s||u)for(const[c,w]of[['#ffffff',4],['#0b6bff',2]])P(cur.f||cur.g,{stroke:c,sw:w*big})}
+ if(cur){g.poly([[fx-5,fy-5,fx+fw+5,fy-5,fx+fw+5,fy+fh+5,fx-5,fy+fh+5],...cur.g.flatMap(q=>q.map(tr))],{fill:'#ffffff',fo:.74});if(s||u)for(const[c,w]of[['#ffffff',4],['#0b6bff',2]])P(cur.g,{stroke:c,sw:w*big})}
  const bw=[10,20,50,100,200,500].find(v=>v*10*K>=55*big)||500,bl=bw*10*K,bx=fx+30*big,by=fy+fh-12*big,used=[[fx,fy+fh-44*big,Math.max(bx+bl+16*big,bx+90*big),fy+fh]];
  if(L.ct)for(const[zz,x,y,t]of HL){const a=x*K+ox,b=y*K+oy,q=[a-10*big,b-8*big,a+10*big,b+8*big];if(q[0]<fx||q[2]>fx+fw||q[1]<fy||q[3]>fy+fh||used.some(v=>v.c?Math.hypot(v.c[0]-a,v.c[1]-b)<75*big:q[0]<v[2]&&q[2]>v[0]&&q[1]<v[3]&&q[3]>v[1]))continue;q.c=[a,b];used.push(q);g.text(zz,a,b+2*big,{size:5.8*big,align:'center',rot:t/57.2958,halo:1,color:'#6b3d14'})}
  if(z==null&&!u)Z.forEach((q,i)=>{const c=SU.filter(t=>t.z==i&&!t.plot).sort((a,b)=>b.a-a.a)[0].c[0],T1=`${q.n.slice(0,6)}, ${ha(p?sum(PS(p).filter(s=>s.z==i).map(s=>s.a)):q.a)} ha`,x=c[0]*K+ox,y=-c[1]*K+oy,w=tw(T1,7.5*big,1)/2+4*big;g.poly([[x-w,y-7*big,x+w,y-7*big,x+w,y+5*big,x-w,y+5*big]],{fill:'#ffffff',fo:.92,stroke:'#222222',sw:.5});g.text(T1,x,y+1.6*big,{size:7.5*big,bold:1,align:'center'})});
