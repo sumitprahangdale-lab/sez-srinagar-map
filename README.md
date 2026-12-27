@@ -29,7 +29,7 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
 | `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, land use and subdivision, with details at each level. It works on its own too |
 | `subdivisions.json` | Its data: 45 subdivisions, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
-| `newzone.html`, `newzone.js`, `newzone.json` | The **New zone map** in the Zone plan menu: 51 subdivisions, 77.25 ha with the land to be acquired. Colours can be changed with the button Colours; they stay in the browser |
+| `newzone.html`, `newzone.js`, `newzone.json`, `newzone-slope.json` | The **New zone map** in the Zone plan menu: 77.25 ha with the land to be acquired, land use tables, five slope classes and a phase filter. Buildable land there is below 40°, without roads and streams. Colours changed with the button Colours stay in the browser |
 | `project.json` | Optional. Your saved land use, edits and styles |
 
 ## Zone plan
