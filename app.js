@@ -237,7 +237,7 @@ $('mapsel').onchange=e=>setMap(e.target.value);
 const TB=[['Start','Start'],['Layers','Map'],['Polygon','Edit'],['Calculate','Areas'],['Calc','Calculate'],['Annexure','List'],['Zones','Zone plan'],['Export','Print']];
 const go=t=>{S.tab=TB.some(q=>q[0]===t)||PA[t]?t:'Zones';tabs();pane();$('pane').scrollTop=0;redraw()};
 // "Zone plan" opens a menu with two maps. Each map stays loaded in its own frame
-const ZM={old:['Old zone map','zplan','subdivisions.html?v=d58b5702'],new:['New zone map','znew','newzone.html?v=7aed2e35']};let zv='old';
+const ZM={old:['Old zone map','zplan','subdivisions.html?v=d58b5702'],new:['New zone map','znew','newzone.html?v=eb2190a2']};let zv='old';
 const zmenu=(b,foc)=>{const m=$('zmenu'),q=b.getBoundingClientRect();m.innerHTML=Object.entries(ZM).map(([k,[t]])=>`<button role="menuitemradio" aria-checked="${S.tab==='Zones'&&zv===k}" data-zv="${k}">${t}</button>`).join('');m.hidden=false;m.style.top=q.bottom+'px';m.style.left=Math.max(8,Math.min(q.left,innerWidth-m.offsetWidth-8))+'px';b.setAttribute('aria-expanded','true');if(foc)m.firstElementChild.focus()},zclose=f=>{const m=$('zmenu');if(m.hidden)return;m.hidden=true;const b=document.querySelector('[data-tab=Zones]');b?.setAttribute('aria-expanded','false');if(f)b?.focus()};
 $('zmenu').onclick=e=>{const b=e.target.closest('[data-zv]');if(b){zv=b.dataset.zv;zclose();go('Zones')}};
 $('zmenu').onkeydown=e=>{const L=[...$('zmenu').children],i=L.indexOf(document.activeElement);if(e.key==='Escape')zclose(1);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();L[(i+(e.key==='ArrowDown'?1:L.length-1))%L.length].focus()}};
