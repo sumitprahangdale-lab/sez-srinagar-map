@@ -2,7 +2,7 @@
 // All geometry is in decimetres. A shape is a list of polygons, a polygon is a list of flat rings: outer line first, then holes.
 window.NZEDIT=async NZ=>{
 const{D,G,svg,el,esc,ha,N,path}=NZ,$=i=>document.getElementById(i),CL=window.ClipperLib,sum=a=>a.reduce((x,y)=>x+y,0),HA=1e6,M2=100;
-const R=await(await fetch('newzone-grid.json?v=b0822ecf')).json();
+const R=await(await fetch('newzone-grid.json?v=aa3c2d93')).json();
 // ---------- grid of 4 m cells: slope class, road, stream, height, khasra
 const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt()),W=R.w,H=R.h,S=R.d,fl=raw(R.c),ele=new Int16Array(raw(R.e).buffer),kid=new Uint16Array(raw(R.k).buffer);
 const cl=i=>fl[i]&7,wet=i=>fl[i]&24,px=i=>R.x0+(i%W)*S,py=i=>R.y0+(i/W|0)*S;
@@ -43,10 +43,10 @@ const cutF=(src,T0,want,pocket=300*M2)=>{let a=W,b=H,c=0,d=0;for(const p of src)
 const flow=(seed,ok,{up=0,st=0,stop=1e9}={})=>{const T=new Float64Array(W*H).fill(1e9),hp=[],push=(c,i)=>{let k=hp.length;hp.push([c,i]);while(k){const p=(k-1)>>1;if(hp[p][0]<=hp[k][0])break;[hp[p],hp[k]]=[hp[k],hp[p]];k=p}},pop=()=>{const r=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let k=0;for(;;){let m=2*k+1;if(m>=hp.length)break;if(m+1<hp.length&&hp[m+1][0]<hp[m][0])m++;if(hp[k][0]<=hp[m][0])break;[hp[m],hp[k]]=[hp[k],hp[m]];k=m}}return r};
  for(const i of seed){T[i]=0;push(0,i)}let n=0;const done=[];while(hp.length&&n<stop){const[c,i]=pop();if(c>T[i])continue;n++;done.push(i);for(const[j,l]of[[i-1,4],[i+1,4],[i-W,4],[i+W,4],[i-W-1,5.7],[i-W+1,5.7],[i+W-1,5.7],[i+W+1,5.7]]){if(j<0||j>=W*H||!ok[j])continue;const q=c+l*(1+st*(bad[j]*2.5+b45[j]*6))+up*Math.abs(ele[j]-ele[i])/10;if(q<T[j]){T[j]=q;push(q,j)}}}return{T,done}};
 // ---------- figures of a shape, from the slope grid
-const figs=(p,g)=>{const m=cells(g),s=[0,0,0,0,0],n=[0,0,0,0,0],o=[0,0,0,0],kc={};let c=0,w=0;for(let i=0;i<W*H;i++)if(m[i]){const k=Math.min(4,cl(i));s[k]++;c++;o[R.kn[kid[i]][2]]++;kc[kid[i]]=(kc[kid[i]]||0)+1;if(!wet(i)){n[k]++;w++}}
- const a=area(g)/HA,rd=area(and(g,RD))/HA,st=area(sub(and(g,ST),RD))/HA,nt=Math.max(0,a-rd-st),kh={};for(const k in kc)if(+k&&kc[k]>1)(kh[R.kn[k][0]]||=[]).push(R.kn[k][1]);
+const figs=(p,g)=>{const m=cells(g),s=[0,0,0,0,0],n=[0,0,0,0,0],o=[0,0,0,0,0],kc={};let c=0,w=0;for(let i=0;i<W*H;i++)if(m[i]){const k=Math.min(4,cl(i));s[k]++;c++;o[R.kn[kid[i]][2]]++;kc[kid[i]]=(kc[kid[i]]||0)+1;if(!wet(i)){n[k]++;w++}}
+ const a=area(g)/HA,rd=area(and(g,RD))/HA,st=area(sub(and(g,ST),RD))/HA,nt=Math.max(0,a-rd-st),kh={};for(const k in kc)if(+k&&R.kn[k][0]&&kc[k]>1)(kh[R.kn[k][0]]||=[]).push(R.kn[k][1]);
  const dist=chamfer(i=>!m[i]);let b=0,bi=0;for(let i=0;i<W*H;i++)if(m[i]&&dist[i]>b){b=dist[i];bi=i}
- const net=n.map(v=>w?v/w*nt:0);return{...p,g,f:sub(g,RS),a,rd,st,dv:net[0]+net[1]+net[2],s:s.map(v=>c?v/c*a:0),net,o:o.map(v=>c?v/c*a:0),kh:Object.entries(kh).map(([v,l])=>v+': '+l.sort((x,y)=>x.localeCompare(y,'en',{numeric:true})).join(', ')).join('; '),c:b?[[px(bi),py(bi)]]:[[g[0][0][0],g[0][0][1]]]}};
+ const net=n.map(v=>w?v/w*nt:0);return{...p,g,f:sub(g,RS),a,rd,st,dv:net[0]+net[1]+net[2],s:s.map(v=>c?v/c*a:0),net,o:o.map(v=>c?v/c*a:0),kh:Object.entries(kh).map(([v,l])=>v+': '+[...new Set(l)].sort((x,y)=>x.localeCompare(y,'en',{numeric:true})).join(', ')).join('; '),c:b?[[px(bi),py(bi)]]:[[g[0][0][0],g[0][0][1]]]}};
 // number of cells in a shape: all, on the slope grid, and of 40° and above
 const figCells=g=>{const m=cells(g);let n=0,s=0;for(let i=0;i<W*H;i++)if(m[i]){n++;if(cl(i)>=3&&cl(i)<7)s++}return{n,all:n||1,steep:s}};
 // land of 40° and above inside a shape. Spots closer than about 12 m are joined, single spots under 100 sq m are left out
@@ -55,7 +55,7 @@ const steepIn=g=>{const m=cells(g),a=chamfer(i=>m[i]&&cl(i)>=3&&cl(i)<7),b=chamf
 const keep=(old,nu)=>{const so=f=>sum(old.map(f)),A=so(p=>p.a),q=A/(sum(nu.map(p=>p.a))||1);nu.forEach(p=>p.a*=q);
  // rows are parcels, columns are classes: scaled in turn until both totals fit
  const fit=(rows,cols)=>{const M=rows.map((r,i)=>r.map(v=>Math.max(v,0)+nu[i].a*1e-7));for(let n=0;n<40;n++){M.forEach((r,i)=>{const t=sum(r);if(t)r.forEach((v,j)=>r[j]=v*nu[i].a/t)});cols.forEach((c,j)=>{const t=sum(M.map(r=>r[j]));M.forEach(r=>r[j]=t?r[j]*c/t:0)})}return M};
- const L=[p=>p.rd,p=>p.st,...[0,1,2,3,4].map(i=>p=>p.net[i])],m1=fit(nu.map(p=>L.map(f=>f(p))),L.map(so)),m2=fit(nu.map(p=>p.s),[0,1,2,3,4].map(i=>so(p=>p.s[i]))),m3=fit(nu.map(p=>p.o),[0,1,2,3].map(i=>so(p=>p.o[i]))),r6=v=>+v.toFixed(6);
+ const L=[p=>p.rd,p=>p.st,...[0,1,2,3,4].map(i=>p=>p.net[i])],m1=fit(nu.map(p=>L.map(f=>f(p))),L.map(so)),m2=fit(nu.map(p=>p.s),[0,1,2,3,4].map(i=>so(p=>p.s[i]))),m3=fit(nu.map(p=>p.o),[0,1,2,3,4].map(i=>so(p=>p.o[i]))),r6=v=>+v.toFixed(6);
  nu.forEach((p,i)=>{p.a=r6(p.a);p.rd=r6(m1[i][0]);p.st=r6(m1[i][1]);p.net=m1[i].slice(2).map(r6);p.s=m2[i].map(r6);p.o=m3[i].map(r6);p.dv=r6(p.net[0]+p.net[1]+p.net[2])});return nu};
 // ---------- history
 let msg='',mode=null,opts=null,form={n:'',u:'Residential',kd:'b',ph:1,a:'0.50',z:''},conf=0;const H1=[],H2=[],snap=()=>({subs:D.subs,zones:D.zones,acq:D.acq}),put=h=>{D.subs=h.subs;D.zones=h.zones;D.acq=h.acq},store=()=>{const ed=D.subs!==NZ.orig().subs;NZ.setEdited(ed);try{ed?localStorage.setItem(NZ.EKEY,JSON.stringify({v:D.v,...snap()})):localStorage.removeItem(NZ.EKEY)}catch{msg+=' This browser could not keep the change. Save it as a file.'}};
