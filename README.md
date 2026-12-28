@@ -29,7 +29,7 @@ Visitors then start from your version. To replace it, upload a new `project.json
 | `layers.json` | Map layers and attributes (WGS 84 / UTM zone 44N, offsets in decimetres from 280000 E, 3343000 N) |
 | `subdivisions.html`, `subdivisions.js` | The **Zone plan** section: whole site, zone, land use and subdivision, with details at each level. It works on its own too |
 | `subdivisions.json` | Its data: 45 subdivisions, roads, streams, contours, slope of 40° and above (UTM zone 44N, decimetres from 280000 E, 3343000 N) |
-| `newzone.html`, `newzone.js`, `newzone.json`, `newzone-slope.json` | The **New zone map** in the Zone plan menu: 77.25 ha, land use tables, five slope classes, phase filter. Land to be acquired is part of the parcel it lies in. Buildable land there is below 40°, without roads and streams |
+| `newzone.html`, `newzone.js`, `newzone.json`, `newzone-slope.json`, `newzone-owner.json`, `newzone-edit.js`, `newzone-grid.json`, `clipper.js` | The **New zone map** in the Zone plan menu: 76.56 ha, edit mode, ownership from the original khasras, land use tables, five slope classes, phase filter. Land to be acquired is part of the parcel it lies in. Buildable land there is below 40°, without roads and streams |
 | `newzone-edit.js`, `newzone-grid.json`, `clipper.js` | Edit mode of the new zone map. Edits stay in the browser. To publish them, press **Edit > Save as file** and upload the file `newzone.json` here, in place of the old one. `clipper.js` is Clipper 6.4.2 by Angus Johnson, Boost Software License 1.0 |
 | `project.json` | Optional. Your saved land use, edits and styles |
 
